@@ -31,6 +31,10 @@ class autoescuela(models.Model):
     contacto = fields.Char(string='Contacto')
     
 class profesor(models.Model):
+    _name = 'autoescuela.profesor'
+    _descripcion = 'Tabla que contiene todo la información de profesor'
+    
+    
     name =  fields.Char(string='Nombre', required=True)
     dni =  fields.Char(string='DNI', required=True)
     coche =  fields.Char(string='Coche',)
@@ -39,14 +43,22 @@ class profesor(models.Model):
     antiguedad =  fields.Integer(string='Antigüedad', compute='_getAntiguedad')
 
 class alumno(models.Model):
+    _name = 'autoescuela.alumno'
+    _descripcion = 'Tabla que contiene todo la información de alumnos inscritos en la autoescuela'
+    
     name =  fields.Char(string='Nombre', required=True)
     dni =  fields.Char(string='DNI', required=True)
     domicilio =  fields.Char(string='Domicilio')
     matricula =  fields.Char(string='Matricula')
 
 class examen(models.Model):
+    _name = 'autoescuela.examen'
+    _descripcion = 'Tabla que contiene todo la información de los examenes'
+    
+    
     name =  fields.Char(string='Nombre')
     date =  fields.Date(string='Fecha')
+    moneda_id=fields.Many2one('res.currency', string="Moneda")
     precio =  fields.Monetary(string='Precio del Examen', currency_field='moneda_id')
     clases =  fields.Integer(string='Clases')
     carnet =  fields.Char(string='Carnet', required=True, help='AM = Ciclomotores (hasta 50 cc),\ A1 = Motocicletas (potencia máxima 11kW), \ A1 = Motocicletas (potencia máxima 35kW), \ A = Motocicletas y triciclos de motor, \ B = Automóciles (MMA hasta 3.500 kg)')
