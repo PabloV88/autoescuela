@@ -30,7 +30,7 @@ class autoescuela(models.Model):
     provincia = fields.Char(string='Provincia')
     examen_ids = fields.Many2many('autoescuela.examen', string='examen')
     profesor_ids = fields.One2many('autoescuela.profesor', 'autoescuela_id', string='profesor')
-    alumnos_ids = fields.One2many('autoescuela.alumnos', 'autoescuela_id', string='alumnos')
+    alumnos_ids = fields.One2many('autoescuela.alumno', 'autoescuela_id', string='alumnos')
     contacto = fields.Char(string='Contacto')
     
 class profesor(models.Model):
