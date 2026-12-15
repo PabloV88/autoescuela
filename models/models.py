@@ -30,7 +30,7 @@ class autoescuela(models.Model):
     provincia = fields.Char(string='Provincia')
     examen_ids = fields.Many2many('autoescuela.examen', string='examen')
     profesor_ids = fields.One2many('autoescuela.profesor', 'autoescuela_id', string='profesor')
-    alumnos_ids = fields.One2many('autoescuela.alumno', 'autoescuela_id', string='alumnos')
+    alumno_ids = fields.One2many('autoescuela.alumno', 'autoescuela_id', string='alumnos')
     contacto = fields.Char(string='Contacto')
     
 class profesor(models.Model):
@@ -45,7 +45,7 @@ class profesor(models.Model):
     autoescuela_id = fields.Many2one('autoescuela.autoescuela', string= 'autoescuela')
     incorporacion =  fields.Date(string='Incorporacion')
     antiguedad =  fields.Integer(string='Antigüedad', compute='_getAntiguedad')
-    alumnos_ids = fields.One2many('autoescuela.alumno', string = 'ID alumno')
+    alumno_ids = fields.One2many('autoescuela.alumno', string = 'ID alumno')
 
 class alumno(models.Model):
     _name = 'autoescuela.alumno'
@@ -55,7 +55,7 @@ class alumno(models.Model):
     dni =  fields.Char(string='DNI', required=True)
     autoescuela_id = fields.Many2one('autoescuela.autoescuela', string= 'autoescuela')
     profesor_id = fields.Many2one('autoescuela.profesor', string = 'ID profesor')
-    examen_ids = fields.One2many ('autoescuela.examen', string = 'ID examen')
+    examen_ids = fields.One2many ('autoescuela.examen', 'alumno_ids', string = 'ID examen')
     domicilio =  fields.Char(string='Domicilio')
     matricula =  fields.Char(string='Matricula')
 
