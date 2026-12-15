@@ -28,6 +28,9 @@ class autoescuela(models.Model):
     domicilio = fields.Char(string='Domilcilio')
     localidad = fields.Char(string='Localidad')
     provincia = fields.Char(string='Provincia')
+    examen_ids = fields.Many2many('autoescuela.examen', string='examen')
+    profesor_ids = fields.One2many('autoescuela.profesor', 'autoescuela_id', string='profesor')
+    alumnos_ids = fields.One2many('autoescuela.alumnos', 'autoescuela_id', string='alumnos')
     contacto = fields.Char(string='Contacto')
     
 class profesor(models.Model):
@@ -39,8 +42,10 @@ class profesor(models.Model):
     dni =  fields.Char(string='DNI', required=True)
     coche =  fields.Char(string='Coche',)
     matricula =  fields.Char(string='Matricula')
-    date =  fields.Date(string='Fecha')
+    autoescuela_id = fields.Many2one('autoescuela.autoescuela', string= 'autoescuela')
+    incorporacion =  fields.Date(string='Incorporacion')
     antiguedad =  fields.Integer(string='Antigüedad', compute='_getAntiguedad')
+    alumnos_ids = fields.One2many('autoescuela.alumno', string = 'ID alumno')
 
 class alumno(models.Model):
     _name = 'autoescuela.alumno'
@@ -48,6 +53,9 @@ class alumno(models.Model):
     
     name =  fields.Char(string='Nombre', required=True)
     dni =  fields.Char(string='DNI', required=True)
+    autoescuela_id = fields.Many2one('autoescuela.autoescuela', string= 'autoescuela')
+    profesor_id = fields.Many2one('autoescuela.profesor', string = 'ID profesor')
+    examen_ids = fields.One2many ('autoescuela.examen', string = 'ID examen')
     domicilio =  fields.Char(string='Domicilio')
     matricula =  fields.Char(string='Matricula')
 
@@ -58,7 +66,9 @@ class examen(models.Model):
     
     name =  fields.Char(string='Nombre')
     date =  fields.Date(string='Fecha')
-    moneda_id=fields.Many2one('res.currency', string="Moneda")
+    autoescuela_ids = fields.Many2many('autoescuela.autoescuela', string = 'ID autoescuela')
+    alumno_ids = fields.Many2one('autoescuela.alumno', string = 'ID alumno')
+    moneda_id = fields.Many2one('res.currency', string="Moneda")
     precio =  fields.Monetary(string='Precio del Examen', currency_field='moneda_id')
     clases =  fields.Integer(string='Clases')
     carnet =  fields.Char(string='Carnet', required=True, help='AM = Ciclomotores (hasta 50 cc),\ A1 = Motocicletas (potencia máxima 11kW), \ A1 = Motocicletas (potencia máxima 35kW), \ A = Motocicletas y triciclos de motor, \ B = Automóciles (MMA hasta 3.500 kg)')
